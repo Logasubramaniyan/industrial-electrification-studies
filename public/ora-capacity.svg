@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img">
+<title>Monthly minimum additional electrical capacity at B3 and B2, 2021</title>
+<rect width="640" height="310" fill="#f0f3e9"/>
+<g font-family="Arial,sans-serif" fill="#18392e">
+<text x="30" y="40" font-size="24">How much load fits?</text>
+<text x="30" y="68" font-size="15">Minimum additional MW by month · Øra, 2021</text>
+<path d="M44 232H608" stroke="#c8d4c5"/><text x="20" y="236">0</text>
+<path d="M44 190H608" stroke="#c8d4c5"/><text x="20" y="194">2</text>
+<path d="M44 148H608" stroke="#c8d4c5"/><text x="20" y="152">4</text>
+<path d="M44 106H608" stroke="#c8d4c5"/><text x="20" y="110">6</text>
+<polyline points="52,110.37 102,112.47 152,111.08 202,108.14 252,107.01 302,108.18 352,104.05 402,108.33 452,108.08 502,110.87 552,114.76 602,113.58" fill="none" stroke="#277051" stroke-width="4"/>
+<polyline points="52,136.37 102,136.37 152,136.37 202,136.37 252,136.37 302,136.37 352,136.37 402,136.37 452,136.37 502,136.37 552,136.37 602,136.37" fill="none" stroke="#a45426" stroke-width="4"/>
+<text x="45" y="255">Jan</text>
+<text x="145" y="255">Mar</text>
+<text x="245" y="255">May</text>
+<text x="345" y="255">Jul</text>
+<text x="445" y="255">Sep</text>
+<text x="545" y="255">Nov</text>
+<text x="32" y="290" fill="#277051">B3 · upstream</text>
+<text x="210" y="290" fill="#a45426">B2 · downstream</text></g></svg>

@@ -4,6 +4,20 @@ Independent engineering portfolio by Logasubramaniyan. The first release studies
 
 ## Øra connection decision
 
+[Open the portfolio](https://industrial-electrification-studies.pages.dev/) · [Try the interactive Øra study](https://industrial-electrification-studies.pages.dev/ora.html) · [Inspect the computed results](public/study.json)
+
+![Model output showing monthly minimum electrical headroom at the upstream and downstream connections](public/ora-capacity.svg)
+
+| 2021 model result | B3 upstream | B2 downstream |
+|---|---:|---:|
+| Additional constant load under known limits | 5.583 MW | 4.554 MW |
+| Hours unable to supply the 4.5 MW peak heat scenario directly | 0 of 8,760 | 2,088 of 8,760 |
+| First cable to bind | B1–B3 | B3–B2 |
+
+**Try the decision yourself.** At B2, lower the peak heat duty from 4.5 to 4.4 MW. At 98% boiler efficiency that small process change brings direct electrical demand below the modelled cable limit. Change back to 4.5 MW, then compare an annual cable quote with steam storage. The two options break even at €64,025/year under the stated costs.
+
+**What was implemented.** The Python model reads historical meter files, solves the radial network hour by hour, tests 49 peak heat duties at each node and optimises a cyclic storage schedule for the published investment case. It generates both the plotted figure above and the scenario data used by the website. A plant engineer could use this screen to decide which connection point to survey and whether to request a cable quote or a steam-storage design. Operator-confirmed transformer ratings, the factory's actual steam profile and its tariff are needed for a site decision.
+
 Under the modelled 2021 conditions, B3 accepts 5.583 MW of additional constant resistive load before its incoming cable binds. B2 accepts 4.554 MW before its own incoming cable binds. A factory requiring 4.5 MW of peak useful heat draws about 4.592 MW at 98% boiler efficiency. Direct steam therefore fits at B3. At B2 an 8 MWh steam accumulator can cover peaks, or an identical parallel circuit can increase capacity. For the assumed flat €70/MWh electricity price, doubling the B3–B2 circuit breaks even against storage at about €64,025/year of annualised reinforcement cost.
 
 The network and hourly meter data are anonymised historical records. The factory schedule, costs, boiler and accumulator are scenarios. The case compares delivered steam service across all 8,760 hours. Costs cover electricity, incremental storage and the break-even cost for grid works. Missing upstream equipment ratings, route-specific connection costs and the actual industrial tariff could change the conclusion.

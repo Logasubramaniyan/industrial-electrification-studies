@@ -109,13 +109,43 @@ def steam(capacity, heat, tank):
     return round(result.fun + 8000 * tank)
 
 
+def render_preview(cases):
+    """Export a self-contained chart for GitHub and the portfolio overview."""
+    elements = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img">',
+                '<title>Monthly minimum additional electrical capacity at B3 and B2, 2021</title>',
+                '<rect width="640" height="310" fill="#f0f3e9"/>',
+                '<g font-family="Arial,sans-serif" fill="#18392e">',
+                '<text x="30" y="40" font-size="24">How much load fits?</text>',
+                '<text x="30" y="68" font-size="15">Minimum additional MW by month · Øra, 2021</text>']
+    for mw in (0, 2, 4, 6):
+        y = 232 - 21 * mw
+        elements.append(f'<path d="M44 {y}H608" stroke="#c8d4c5"/><text x="20" y="{y+4}">{mw}</text>')
+    for case, color in zip(cases, ("#277051", "#a45426")):
+        points = " ".join(f"{52+i*50},{232-21*mw:.2f}" for i, mw in enumerate(case["monthly"]))
+        elements.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="4"/>')
+    for i, label in enumerate(("Jan", "Mar", "May", "Jul", "Sep", "Nov")):
+        elements.append(f'<text x="{45+i*100}" y="255">{label}</text>')
+    elements.extend(['<text x="32" y="290" fill="#277051">B3 · upstream</text>',
+                     '<text x="210" y="290" fill="#a45426">B2 · downstream</text></g></svg>'])
+    (ROOT / "public" / "ora-capacity.svg").write_text("\n".join(elements), encoding="utf-8")
+
+
 if __name__ == "__main__":
     nodes, edges, baseline = network()
     ratings = np.array([r for _, _, r, _ in edges])
     heat = np.where((YEAR.weekday < 5) & (YEAR.hour >= 8) & (YEAR.hour < 16), 4.5, 1.)
+    peaks = [round(i / 10, 1) for i in range(10, 59)]
     cases = []
     for bus in ["r1v11.0b3", "r1v11.0b2"]:
         cap, case = envelope(edges, baseline, nodes[bus], ratings)
+        # Each row is a solved direct-boiler screen for a selectable peak duty.
+        # Count deficits during the operating schedule, including off-shift heat.
+        case["deficit_hours_by_month"] = [
+            [int(np.count_nonzero((YEAR.month == month) &
+                (np.where(heat > 1, peak, 1.) / 0.98 > cap)))
+             for month in range(1, 13)]
+            for peak in peaks
+        ]
         case.update(bus=bus, monthly=[round(float(cap[YEAR.month == m].min()), 3)
                                      for m in range(1, 13)], direct=steam(cap, heat, 0),
                     storage=steam(cap, heat, 8))
@@ -129,8 +159,10 @@ if __name__ == "__main__":
             case["reinforced_energy_cost"] = steam(reinforced, heat, 0)
             case["reinforcement_break_even"] = case["storage"] - case["reinforced_energy_cost"]
         cases.append(case)
-    output = dict(year=2021, hours=len(YEAR), meters=40, heat_mwh=int(heat.sum()), cases=cases)
+    output = dict(year=2021, hours=len(YEAR), meters=40, heat_mwh=int(heat.sum()),
+                  peak_heat_mw=peaks, cases=cases)
     dest = ROOT / "public" / "study.json"
     dest.parent.mkdir(exist_ok=True)
-    dest.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    print(dest.read_text())
+    dest.write_text(json.dumps(output, separators=(",", ":")) + "\n", encoding="utf-8")
+    render_preview(cases)
+    print(f"Exported {len(cases)} connection points and {len(peaks)} demand levels.")
