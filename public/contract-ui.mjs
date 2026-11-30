@@ -1,4 +1,4 @@
-import { CALENDARS, compare, defaults, plant, steamProfile } from './contract-model.mjs';
+import { CALENDARS, compare, defaults, dispatchCSV, plant, steamProfile } from './contract-model.mjs';
 
 const el = id => document.getElementById(id);
 const format = (v, digits = 1) => v.toLocaleString('en-GB', {maximumFractionDigits:digits, minimumFractionDigits:digits});
@@ -79,14 +79,8 @@ function render(load) {
 }
 
 function download() {
-  const first = schedules[0].run.rows[0];
-  const keys = Object.keys(first);
-  const labels = ['hour_2018_1_based','restricted_0_or_1','demand_MWh_heat','available_MW_e','electricity_MWh_e','direct_MWh_heat','charge_input_MWh_heat','discharge_delivered_MWh_heat','opening_inventory_MWh_heat','closing_inventory_MWh_heat','storage_loss_MWh_heat','gas_delivered_MWh_heat','unserved_MWh_heat'];
-  const lines = [['design','calendar','boiler_MW_e','usable_store_MWh','backup_MW_heat','firm_EUR_kWyr','flex_discount_pct',...labels].join(',')];
-  for (const [i,d] of schedules.entries()) for (const row of d.run.rows) {
-    lines.push([d.name,el('calendar').value,d.grid,i===1?selected.capacity:0,i===0?0:selected.backup,selected.tariff,i===0?0:selected.discount,...keys.map(k=>+row[k].toFixed(7))].join(','));
-  }
-  const url = URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'], {type:'text/csv;charset=utf-8'}));
+  const csv = dispatchCSV(schedules, el('calendar').value, selected);
+  const url = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
   const link = document.createElement('a'); link.href=url; link.download=`dutch-steam-${el('calendar').value}.csv`; link.click(); setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 

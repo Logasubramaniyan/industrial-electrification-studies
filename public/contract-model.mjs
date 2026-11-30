@@ -80,3 +80,14 @@ export function compare(load, kind, settings) {
     return { name, grid, run, cost: annualCost(run, grid, capacity, backup, rate) };
   });
 }
+
+export function dispatchCSV(schedules, kind, selected) {
+  const first = schedules[0].run.rows[0];
+  const keys = Object.keys(first);
+  const labels = ['hour_2018_1_based','restricted_0_or_1','demand_MWh_heat','available_MW_e','electricity_MWh_e','direct_MWh_heat','charge_input_MWh_heat','discharge_delivered_MWh_heat','opening_inventory_MWh_heat','closing_inventory_MWh_heat','storage_loss_MWh_heat','gas_delivered_MWh_heat','unserved_MWh_heat'];
+  const lines = [['design','calendar','boiler_MW_e','usable_store_MWh','backup_MW_heat','firm_EUR_kWyr','flex_discount_pct',...labels].join(',')];
+  for (const [i,d] of schedules.entries()) for (const row of d.run.rows) {
+    lines.push([d.name,kind,d.grid,i===1?selected.capacity:0,i===0?0:selected.backup,selected.tariff,i===0?0:selected.discount,...keys.map(k=>+row[k].toFixed(7))].join(','));
+  }
+  return lines.join('\r\n') + '\r\n';
+}
