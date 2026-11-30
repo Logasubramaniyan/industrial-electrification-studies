@@ -1,6 +1,19 @@
 # Industrial Electrification Studies
 
-Independent engineering portfolio by Logasubramaniyan. The first release studies how connection location affects electric steam production on radial 1 of the Øra industrial network in Norway. Later studies will examine batch ovens, continuous paper-mill steam and HVDC supply for remote industry.
+Independent engineering portfolio by Logasubramaniyan. Three interactive studies explore local network limits, process heat recovery and offshore power supply.
+
+| Open a study | Decision and reference result |
+|---|---|
+| [Øra industrial feeder](https://industrial-electrification-studies.pages.dev/ora) | Compare connection locations. Moving upstream increases modelled constant headroom from 4.554 to 5.583 MW. |
+| [Arla dairy heat](https://industrial-electrification-studies.pages.dev/arla) | At 14 MW of import headroom, the assumed 8 MW warm-water and 12 MW steam duties still require 0.89 MW of backup heat. Full electrification under the assumed COP of 3 requires 14.91 MW. |
+| [Hitachi Energy Valhall HVDC](https://industrial-electrification-studies.pages.dev/valhall) | At 85% availability, the illustrative link delivers 63.87 MW. A 70 MW load with 5 MW backup leaves 6.76 MWh unserved over six hours. |
+
+![Arla reference operating envelope](public/arla-reference.svg)
+![Valhall reference operating envelope](public/valhall-reference.svg)
+
+Arla reports a 16 MW electric boiler supplying spray drying. The Danish permit describes at least 8 MW heat output from the heat-pump installation. Hitachi reports a 292 km, 78 MW, −150 kV power-from-shore project. Site demands, efficiencies, electrical headroom, cable resistance, outage duration and dynamic parameters in these two models are scenarios. The offshore load-step experiment assumes a first-order response and demonstrates transfer saturation. [Arla announcement](https://www.arlafoodsingredients.com/about/press-releases/new-electric-boiler-takes-arla-foods-ingredients-closer-to-carbon-reduction-goals/) · [Danish permit](https://mst.dk/annonceringer/2023/oktober/arla-foods-ingredients-ps-danmark-protein-miljoegodkendelse-uden-nye-vilkaar-til-etablering-af-varmepumpecentral) · [Hitachi project data](https://www.hitachienergy.com/news-and-events/customer-stories/valhall)
+
+Reproduce the new reference figures and check thermal balances, electrical losses, equipment limits and load-step endpoints with `node model/check-industry.mjs` from the repository root. The browser and checks use the same [model equations](public/industry-models.mjs).
 
 ## Øra connection decision
 
