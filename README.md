@@ -1,12 +1,34 @@
 # Industrial Electrification Studies
 
-Independent engineering portfolio by Logasubramaniyan. Three interactive studies explore local network limits, process heat recovery and offshore power supply.
+Independent engineering portfolio by Logasubramaniyan. Five interactive studies examine electricity supply for industrial production, from the first connection assessment to verification after commissioning.
 
 | Open a study | Decision and reference result |
 |---|---|
 | [Øra industrial feeder](https://industrial-electrification-studies.pages.dev/ora) | Compare connection locations. Moving upstream increases modelled constant headroom from 4.554 to 5.583 MW. |
 | [Arla dairy heat](https://industrial-electrification-studies.pages.dev/arla) | At 14 MW of import headroom, the assumed 8 MW warm-water and 12 MW steam duties still require 0.89 MW of backup heat. Full electrification under the assumed COP of 3 requires 14.91 MW. |
 | [Hitachi Energy Valhall HVDC](https://industrial-electrification-studies.pages.dev/valhall) | At 85% availability, the illustrative link delivers 63.87 MW. A 70 MW load with 5 MW backup leaves 6.76 MWh unserved over six hours. |
+| [Utsira High operating records](https://industrial-electrification-studies.pages.dev/utsira) | Reconcile electricity use at Edvard Grieg and Ivar Aasen, then investigate the change in fixed-platform emissions after electrification. |
+| [Flexible grid access for Dutch industrial steam](https://industrial-electrification-studies.pages.dev/steam-contract) | Compare a firm connection, thermal storage and retained backup against equal annual restrictions with different event lengths. |
+
+![Reported Norwegian two-field power balance and annual backup steam for the Dutch benchmark](public/verification-results.svg)
+
+### Utsira High · Check a completed project
+
+The apparently contradictory 2025 figures make a useful audit exercise. Edvard Grieg reports zero under direct shore imports and 345.29 GWh under imports from another field. The power arrives via Johan Sverdrup. Edvard Grieg generated 7.43 GWh and exported 2.15 GWh of that generation. The 5.28 GWh retained locally plus the 345.29 GWh imported reconcile to its reported 350.57 GWh of use. Across both fields the internal transfer must cancel. Use the year and boundary controls to inspect the result and the source discrepancies. [Edvard Grieg, section 7.3](https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/edvard-grieg-2025.pdf) · [Ivar Aasen, section 7.3](https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/ivar-aasen-2025.pdf)
+
+The annual reports support annual reconciliation. Hourly link availability, outage duration and a causal estimate of economy-wide CO₂ savings require different evidence. The study distinguishes reported platform emissions, production-normalised comparisons and estimated emissions associated with purchased power.
+
+The checked-in history covers 12 field-year emissions records and 144 field-months of production and produced water. Each emissions entry links to its original PDF page. Run `python model/fetch-production.py` to refresh the monthly CSV from the Directorate, or pass a previously downloaded official CSV as its argument. Source revisions can change the annual aggregates. The test suite checks the monthly-to-annual reconciliations. [Production and water data](public/field-emissions-production.csv) · [Emissions sources by field and year](public/field-emissions.json)
+
+### Dutch paper mill · Decide which connection terms to negotiate
+
+A flexible transmission right can suit an industrial electric boiler if the mill can maintain steam through restricted intervals and replenish storage between them. The case uses a Dutch paper-industry demand shape scaled to an illustrative mill. Try a short-event calendar and a clustered calendar with the same restricted hours. Inspect the first heat shortfall, the cost of each configuration and the hourly operating schedule. Prices, installed capacities and restriction calendars are scenario inputs. Procurement needs an actual offer, a metered heat curve and equipment quotations. [Dutch regulator’s TDTR decision](https://www.acm.nl/nl/publicaties/codebesluit-operationalisering-tdtr-tijdsduurgebonden-transportrecht) · [Hotmaps data catalogue](https://wiki.hotmaps.eu/en/Hotmaps-open-data-repositories)
+
+Run `node model/verify.mjs` from the repository root to execute the JavaScript model checks and verify local page and asset links. The checked-in data let readers reproduce the calculations offline. To rebuild the demand weights, download the CSV from the versioned URL in `model/extract-contract.py` and run `python model/extract-contract.py <downloaded-csv>`. The extractor checks the original file’s SHA-256 digest and all 8,760 hour indices.
+
+At the reference settings, flexible access with retained backup and no storage costs about €7.25 million per year for the 18-hour calendar, compared with €7.40 million for firm electricity and €7.85 million with storage and retained backup. All three cover the assumed heat duty. The storage design cuts annual gas-supplied heat from 13.21 to 4.81 GWh. A decision to eliminate combustion therefore has a different cost from one to maintain production at minimum annual expense. [Dispatch and cost equations](public/contract-model.mjs) · [Source profile and licence](https://gitlab.com/hotmaps/load_profile/load_profile_industry_paper_yearlong_2018)
+
+### Arla and Valhall reference scenarios
 
 ![Arla reference operating envelope](public/arla-reference.svg)
 ![Valhall reference operating envelope](public/valhall-reference.svg)

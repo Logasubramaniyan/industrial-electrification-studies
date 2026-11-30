@@ -1,0 +1,182 @@
+{
+  "unit": "GWh per calendar year for generation, export, ownUse, landImport, fieldImport and use. All wind import rows are zero.",
+  "baseline2020Tonnes": 247761,
+  "baseline2020Source": "https://www.offshorenorge.no/contentassets/d8ba414f9c484a8aabf190295f31d63b/edvard-grieg-2020.pdf#page=19",
+  "years": [
+    {
+      "year": 2021,
+      "grieg": {
+        "generation": 344.11,
+        "export": 123.92,
+        "ownUse": 220.2,
+        "landImport": 0,
+        "fieldImport": 0,
+        "use": 220.2
+      },
+      "aasen": {
+        "generation": 9.99,
+        "export": 0,
+        "ownUse": 9.99,
+        "landImport": 0,
+        "fieldImport": 125.22,
+        "use": 135.21
+      },
+      "turbineTonnes": 244353,
+      "narrativeGWh": null,
+      "gridFactor": null,
+      "note": "Edvard Grieg reports 123.92 GWh exported, and Ivar Aasen reports 125.22 GWh received. The two records differ by 1.30 GWh. The difference remains in the combined balance.",
+      "sources": [
+        {
+          "url": "https://www.offshorenorge.no/contentassets/e612599c4f3041feb70daee1f78ac9f7/edvard-grieg-2021.pdf#page=22",
+          "page": 22,
+          "tables": "7.3.1–2"
+        },
+        {
+          "url": "https://www.offshorenorge.no/contentassets/6e0039e7cdfa4d48a4a719f8db8973a7/ivar-aasen-2021.pdf#page=26",
+          "page": 26,
+          "tables": "14–15"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "grieg": {
+        "generation": 323.5,
+        "export": 140.82,
+        "ownUse": 182.68,
+        "landImport": 23.1,
+        "fieldImport": 0,
+        "use": 205.78
+      },
+      "aasen": {
+        "generation": 1.71,
+        "export": 0,
+        "ownUse": 1.71,
+        "landImport": 0,
+        "fieldImport": 140.87,
+        "use": 142.57
+      },
+      "turbineTonnes": 232912,
+      "narrativeGWh": null,
+      "gridFactor": 19,
+      "note": "The source changed in December. Ivar Aasen groups electricity from both origins in its 140.87 GWh interfield receipt. The two reports differ by 0.05 GWh on the transfer. The 23.10 GWh Grieg shore entry cannot establish a full source split at Aasen.",
+      "sources": [
+        {
+          "url": "https://www.offshorenorge.no/contentassets/e04ad2af37db44eb823877b0ab5f8261/edvard-grieg-2022.pdf#page=18",
+          "page": 18,
+          "tables": "7.3.1–2"
+        },
+        {
+          "url": "https://www.offshorenorge.no/contentassets/e04ad2af37db44eb823877b0ab5f8261/ivar-aasen-2022.pdf#page=28",
+          "page": 28,
+          "tables": "14–15"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "grieg": {
+        "generation": 39.46,
+        "export": 7.29,
+        "ownUse": 32.17,
+        "landImport": 328.26,
+        "fieldImport": 0,
+        "use": 360.43
+      },
+      "aasen": {
+        "generation": 0.4,
+        "export": 0,
+        "ownUse": 0.4,
+        "landImport": 145.6,
+        "fieldImport": 7.29,
+        "use": 153.29
+      },
+      "turbineTonnes": 27904,
+      "narrativeGWh": null,
+      "gridFactor": 15,
+      "note": "Both reports separate shore electricity from Grieg-generated electricity. The 7.29 GWh turbine transfer appears in both reports and cancels inside the combined boundary.",
+      "sources": [
+        {
+          "url": "https://www.offshorenorge.no/contentassets/1307ae1b22794dab9073dfbfeacaa78f/edvard-grieg-2023.pdf#page=31",
+          "page": 31,
+          "tables": "14–15"
+        },
+        {
+          "url": "https://www.offshorenorge.no/contentassets/1307ae1b22794dab9073dfbfeacaa78f/ivar-aasen-2023.pdf#page=33",
+          "page": 33,
+          "tables": "14–15"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "grieg": {
+        "generation": 3.13,
+        "export": 0.39,
+        "ownUse": 2.75,
+        "landImport": 0,
+        "fieldImport": 375.38,
+        "use": 378.13
+      },
+      "aasen": {
+        "generation": 0.48,
+        "export": 0,
+        "ownUse": 0.48,
+        "landImport": 0,
+        "fieldImport": 159.56,
+        "use": 160.04
+      },
+      "turbineTonnes": 2007,
+      "narrativeGWh": 534.9,
+      "gridFactor": 11.9,
+      "note": "Both fields classify shore-origin power as imports from another field. The model deducts Grieg's 0.39 GWh turbine export from Aasen's imports. Reconstructed shore supply is 534.55 GWh, 0.35 GWh below the 534.9 GWh in Grieg's narrative. The narrative approximates the sum of both gross import rows (534.94 GWh). The report does not resolve the difference.",
+      "sources": [
+        {
+          "url": "https://akerbp.com/wp-content/uploads/2025/12/edvard-grieg-2024.pdf#page=26",
+          "page": 26,
+          "tables": "12–13"
+        },
+        {
+          "url": "https://akerbp.com/wp-content/uploads/2025/12/ivar-aasen-2024.pdf#page=30",
+          "page": 30,
+          "tables": "13–14"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "grieg": {
+        "generation": 7.43,
+        "export": 2.15,
+        "ownUse": 5.28,
+        "landImport": 0,
+        "fieldImport": 345.29,
+        "use": 350.57
+      },
+      "aasen": {
+        "generation": 0.77,
+        "export": 0,
+        "ownUse": 0.77,
+        "landImport": 0,
+        "fieldImport": 143.52,
+        "use": 144.29
+      },
+      "turbineTonnes": 4999,
+      "narrativeGWh": 486.7,
+      "gridFactor": 9.4,
+      "note": "Both reports use the interfield import category. Deducting Grieg's 2.15 GWh turbine export from Aasen's 143.52 GWh receipt yields 141.37 GWh of shore origin there. Grieg's text associates 486.7 GWh with onward supply. Aasen used only 144.29 GWh in total. The figure agrees, to one decimal place, with the independently reconstructed combined shore input of 486.66 GWh. The meter location remains unclear.",
+      "sources": [
+        {
+          "url": "https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/edvard-grieg-2025.pdf#page=35",
+          "page": 35,
+          "tables": "21–22"
+        },
+        {
+          "url": "https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/ivar-aasen-2025.pdf#page=31",
+          "page": 31,
+          "tables": "15–16"
+        }
+      ]
+    }
+  ]
+}

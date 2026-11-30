@@ -1,0 +1,221 @@
+{
+  "productionSource": "https://factpages.sodir.no/public?/Factpages/external/tableview/field_production_monthly&rs:Command=Render&rc:Toolbar=false&rc:Parameters=f&IpAddress=not_used&CultureCode=en&rs:Format=CSV&Top100=false",
+  "emissionsTable": "7.1.1a, fixed installations, all sources, CO2 [tonnes]",
+  "baselineYears": [
+    2020,
+    2021
+  ],
+  "transitionYear": 2022,
+  "gridSources": [
+    "https://www.nve.no/nytt-fra-nve/nyheter-energi/klimagassutslipp-knyttet-til-norsk-stroemforbruk-gaar-ned/",
+    "https://kommunikasjon.ntb.no/pressemelding/18980915/laveste-klimagassutslipp-knyttet-til-norsk-stromforbruk-siden-2020?lang=no"
+  ],
+  "fields": [
+    {
+      "name": "Edvard Grieg",
+      "years": [
+        {
+          "year": 2020,
+          "co2Tonnes": 262809,
+          "productionMillionSm3oe": 5.75777,
+          "intensityKgPerSm3oe": 45.64423379,
+          "sourcePage": 19,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/d8ba414f9c484a8aabf190295f31d63b/edvard-grieg-2020.pdf",
+          "shoreGWh": null,
+          "gridFactor": null,
+          "gridProxyTonnes": null,
+          "producedWaterMillionSm3": 0.30134
+        },
+        {
+          "year": 2021,
+          "co2Tonnes": 261727,
+          "productionMillionSm3oe": 6.46207,
+          "intensityKgPerSm3oe": 40.50203727,
+          "sourcePage": 20,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/6e0039e7cdfa4d48a4a719f8db8973a7/edvard-grieg-2021.pdf",
+          "shoreGWh": null,
+          "gridFactor": null,
+          "gridProxyTonnes": null,
+          "producedWaterMillionSm3": 0.91288
+        },
+        {
+          "year": 2022,
+          "co2Tonnes": 247724,
+          "productionMillionSm3oe": 5.89004,
+          "intensityKgPerSm3oe": 42.05811845,
+          "sourcePage": 17,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/e04ad2af37db44eb823877b0ab5f8261/edvard-grieg-2022.pdf",
+          "shoreGWh": null,
+          "gridFactor": null,
+          "gridProxyTonnes": null,
+          "producedWaterMillionSm3": 1.79705
+        },
+        {
+          "year": 2023,
+          "co2Tonnes": 36518,
+          "productionMillionSm3oe": 4.81942,
+          "intensityKgPerSm3oe": 7.57726033,
+          "sourcePage": 25,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/1307ae1b22794dab9073dfbfeacaa78f/edvard-grieg-2023.pdf",
+          "shoreGWh": 328.26,
+          "gridFactor": 15,
+          "gridProxyTonnes": 4923.9,
+          "producedWaterMillionSm3": 3.04165
+        },
+        {
+          "year": 2024,
+          "co2Tonnes": 6720,
+          "productionMillionSm3oe": 2.4511,
+          "intensityKgPerSm3oe": 2.74162621,
+          "sourcePage": 21,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/39dda802fe004804bdfd32121e6a7c4b/edvard-grieg-2024.pdf",
+          "shoreGWh": 375.38,
+          "gridFactor": 11.9,
+          "gridProxyTonnes": 4467.022,
+          "producedWaterMillionSm3": 3.41287
+        },
+        {
+          "year": 2025,
+          "co2Tonnes": 12891,
+          "productionMillionSm3oe": 1.7202,
+          "intensityKgPerSm3oe": 7.49389606,
+          "sourcePage": 30,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/edvard-grieg-2025.pdf",
+          "shoreGWh": 345.29,
+          "gridFactor": 9.4,
+          "gridProxyTonnes": 3245.726,
+          "producedWaterMillionSm3": 2.97413
+        }
+      ],
+      "sources": [
+        {
+          "label": "2020 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/d8ba414f9c484a8aabf190295f31d63b/edvard-grieg-2020.pdf#page=19"
+        },
+        {
+          "label": "2021 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/6e0039e7cdfa4d48a4a719f8db8973a7/edvard-grieg-2021.pdf#page=20"
+        },
+        {
+          "label": "2022 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/e04ad2af37db44eb823877b0ab5f8261/edvard-grieg-2022.pdf#page=17"
+        },
+        {
+          "label": "2023 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/1307ae1b22794dab9073dfbfeacaa78f/edvard-grieg-2023.pdf#page=25"
+        },
+        {
+          "label": "2024 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/39dda802fe004804bdfd32121e6a7c4b/edvard-grieg-2024.pdf#page=21"
+        },
+        {
+          "label": "2025 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/edvard-grieg-2025.pdf#page=30"
+        }
+      ]
+    },
+    {
+      "name": "Ivar Aasen",
+      "years": [
+        {
+          "year": 2020,
+          "co2Tonnes": 12971,
+          "productionMillionSm3oe": 3.38596,
+          "intensityKgPerSm3oe": 3.83081903,
+          "sourcePage": 27,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/d8ba414f9c484a8aabf190295f31d63b/ivar-aasen-2020.pdf",
+          "shoreGWh": null,
+          "gridFactor": null,
+          "gridProxyTonnes": null,
+          "producedWaterMillionSm3": 2.93274
+        },
+        {
+          "year": 2021,
+          "co2Tonnes": 17130,
+          "productionMillionSm3oe": 2.76767,
+          "intensityKgPerSm3oe": 6.1893217,
+          "sourcePage": 21,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/6e0039e7cdfa4d48a4a719f8db8973a7/ivar-aasen-2021.pdf",
+          "shoreGWh": null,
+          "gridFactor": null,
+          "gridProxyTonnes": null,
+          "producedWaterMillionSm3": 3.41056
+        },
+        {
+          "year": 2022,
+          "co2Tonnes": 9104,
+          "productionMillionSm3oe": 1.9887,
+          "intensityKgPerSm3oe": 4.57786494,
+          "sourcePage": 22,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/e04ad2af37db44eb823877b0ab5f8261/ivar-aasen-2022.pdf",
+          "shoreGWh": null,
+          "gridFactor": null,
+          "gridProxyTonnes": null,
+          "producedWaterMillionSm3": 3.52426
+        },
+        {
+          "year": 2023,
+          "co2Tonnes": 9631,
+          "productionMillionSm3oe": 1.98393,
+          "intensityKgPerSm3oe": 4.85450596,
+          "sourcePage": 25,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/1307ae1b22794dab9073dfbfeacaa78f/ivar-aasen-2023.pdf",
+          "shoreGWh": 145.6,
+          "gridFactor": 15,
+          "gridProxyTonnes": 2184.0,
+          "producedWaterMillionSm3": 3.10907
+        },
+        {
+          "year": 2024,
+          "co2Tonnes": 4377,
+          "productionMillionSm3oe": 1.4946,
+          "intensityKgPerSm3oe": 2.92854275,
+          "sourcePage": 24,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/39dda802fe004804bdfd32121e6a7c4b/ivar-aasen-2024.pdf",
+          "shoreGWh": 159.17,
+          "gridFactor": 11.9,
+          "gridProxyTonnes": 1894.123,
+          "producedWaterMillionSm3": 3.26656
+        },
+        {
+          "year": 2025,
+          "co2Tonnes": 3540,
+          "productionMillionSm3oe": 1.0434,
+          "intensityKgPerSm3oe": 3.39275446,
+          "sourcePage": 25,
+          "sourceUrl": "https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/ivar-aasen-2025.pdf",
+          "shoreGWh": 141.37,
+          "gridFactor": 9.4,
+          "gridProxyTonnes": 1328.878,
+          "producedWaterMillionSm3": 3.63062
+        }
+      ],
+      "sources": [
+        {
+          "label": "2020 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/d8ba414f9c484a8aabf190295f31d63b/ivar-aasen-2020.pdf#page=27"
+        },
+        {
+          "label": "2021 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/6e0039e7cdfa4d48a4a719f8db8973a7/ivar-aasen-2021.pdf#page=21"
+        },
+        {
+          "label": "2022 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/e04ad2af37db44eb823877b0ab5f8261/ivar-aasen-2022.pdf#page=22"
+        },
+        {
+          "label": "2023 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/1307ae1b22794dab9073dfbfeacaa78f/ivar-aasen-2023.pdf#page=25"
+        },
+        {
+          "label": "2024 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/39dda802fe004804bdfd32121e6a7c4b/ivar-aasen-2024.pdf#page=24"
+        },
+        {
+          "label": "2025 fixed-installation combustion, table 7.1.1a",
+          "url": "https://www.offshorenorge.no/contentassets/7a9efe0e38314d2fa311e25075ecf402/ivar-aasen-2025.pdf#page=25"
+        }
+      ]
+    }
+  ]
+}
