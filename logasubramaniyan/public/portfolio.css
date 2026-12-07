@@ -1,0 +1,26 @@
+:root {
+  --folio-ink:#18392e;
+  --folio-paper:#f6f5eb;
+  --folio-line:#c1cab8;
+  --folio-accent:#d5ec8e;
+  --folio-muted:#4f6358;
+  --folio-sans:"Segoe UI",Arial,sans-serif;
+  --folio-display:Georgia,"Times New Roman",serif;
+}
+body {background:var(--folio-paper);color:var(--folio-ink);font-family:var(--folio-sans)}
+.folio-bar {background:var(--folio-ink);color:#fff;font:500 14px/1.35 var(--folio-sans);margin:0;padding:0;border:0}
+.folio-inner {max-width:1180px;padding:13px clamp(18px,4vw,48px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.folio-bar a {color:inherit;text-decoration:none}
+.folio-bar a:focus-visible,.folio-bar a:hover {color:var(--folio-accent);text-decoration:underline}
+.folio-brand {display:inline-flex;align-items:center;gap:9px;font-weight:650;letter-spacing:-.02em}
+.folio-mark {background:var(--folio-accent);color:var(--folio-ink);width:29px;height:29px;display:inline-grid;place-items:center;font:italic 600 22px/1 var(--folio-display);border-radius:50%}
+.folio-links {display:flex;gap:18px;align-items:center}
+.folio-child header {background:transparent}
+.folio-child h1,.folio-child h2,.folio-child h3 {font-family:var(--folio-display);font-weight:500;letter-spacing:-.045em}
+.folio-child .panel,.folio-child .stat,.folio-child .evidence-card {border-radius:12px}
+.folio-child .hero {border-radius:14px}
+.folio-child .button {background:var(--folio-ink);border-radius:6px;color:white}
+.folio-child header nav {column-gap:13px;row-gap:5px}
+@media print {.folio-bar{display:none!important}}
+@media(max-width:480px){.folio-inner{padding:10px 15px}.folio-links{gap:10px}.folio-bar{font-size:12px}}
+
